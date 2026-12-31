@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: estatehub
+  namespace: estatehub
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: estatehub }
+  template:
+    metadata:
+      labels: { app: estatehub }
+    spec:
+      containers:
+        - name: estatehub
+          image: IMAGE_PLACEHOLDER
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            - name: SPRING_PROFILES_ACTIVE
+              value: prod
+            - name: DB_URL
+              value: jdbc:mysql://mysql:3306/estatehub?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true
+            - name: DB_USER
+              value: root
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: mysql-secret, key: MYSQL_ROOT_PASSWORD }
+          readinessProbe:
+            httpGet: { path: /actuator/health, port: 8080 }
+            initialDelaySeconds: 40
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: { path: /actuator/health, port: 8080 }
+            initialDelaySeconds: 60
+            periodSeconds: 15
+          resources:
+            requests: { cpu: "250m", memory: "384Mi" }
+            limits:   { cpu: "500m", memory: "768Mi" }

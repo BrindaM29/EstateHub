@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Properties')}"></head>
+<body>
+<div class="page-wrap">
+  <nav th:replace="~{fragments :: navbar}"></nav>
+  <main class="content">
+    <div class="title-row">
+      <h1>Properties</h1>
+      <a class="btn btn-green" th:href="@{/properties/new}"><i class="fa-solid fa-plus"></i> Add Property</a>
+    </div>
+    <div class="flash" th:if="${msg}" th:text="${msg}"></div>
+    <form class="search-row" th:action="@{/properties}" method="get">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" name="location" th:value="${location}" placeholder="Search by location (e.g., Bangalore)">
+      </div>
+      <button class="btn btn-blue" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+    </form>
+
+    <div class="cards">
+      <div class="card" th:each="p : ${properties}">
+        <div class="card-img">
+          <img th:src="@{${p.image}}" th:alt="${p.name}">
+          <span class="badge" th:classappend="${p.status == 'Sold'} ? 'sold' : 'available'" th:text="${p.status}">Available</span>
+        </div>
+        <div class="card-body">
+          <h3 th:text="${p.name}">Modern Villa</h3>
+          <div class="loc"><i class="fa-solid fa-location-dot"></i> <span th:text="${p.location}">Bangalore</span></div>
+          <div class="price" th:text="${p.formattedPrice}">₹1,20,000</div>
+          <div class="meta">
+            <span><i class="fa-solid fa-house"></i> <span th:text="${p.type}">Villa</span></span>
+            <span class="sep">|</span>
+            <span><i class="fa-solid fa-bed"></i> <span th:text="${p.bedrooms} + ' Bedrooms'">4 Bedrooms</span></span>
+            <span class="sep">|</span>
+            <span><i class="fa-solid fa-arrows-left-right"></i> <span th:text="${p.area} + ' sq ft'">3200 sq ft</span></span>
+          </div>
+          <p class="desc" th:text="${p.description}">Description</p>
+          <div class="actions">
+            <a class="btn btn-blue btn-sm" th:href="@{/properties/{id}(id=${p.id})}">View Details</a>
+            <a class="btn btn-yellow btn-sm" th:href="@{/properties/{id}/edit(id=${p.id})}"><i class="fa-solid fa-pencil"></i> Edit</a>
+            <form th:action="@{/properties/{id}/delete(id=${p.id})}" method="post" onsubmit="return confirm('Delete this property?');">
+              <button class="btn btn-red btn-sm" type="submit"><i class="fa-solid fa-trash"></i> Delete</button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <p th:if="${#lists.isEmpty(properties)}" class="empty">No properties found.</p>
+    </div>
+  </main>
+</div>
+</body>
+</html>

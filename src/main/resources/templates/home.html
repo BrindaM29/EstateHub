@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<div class="page-wrap">
+  <nav th:replace="~{fragments :: navbar}"></nav>
+  <section class="hero" th:style="'background-image: linear-gradient(90deg, rgba(10,25,50,.92) 0%, rgba(10,25,50,.55) 45%, rgba(10,25,50,0) 75%), url(' + @{/images/hero.jpg} + ')'">
+    <h1>Welcome to EstateHub</h1>
+    <p class="tagline">Your Simple and Reliable Real Estate Management System</p>
+    <p class="sub">Browse, add, update and manage real estate properties easily<br>at one place.</p>
+    <div class="hero-btns">
+      <a class="btn btn-blue btn-lg" th:href="@{/properties}"><i class="fa-solid fa-house"></i> View Properties</a>
+      <a class="btn btn-white btn-lg" th:href="@{/properties/new}"><i class="fa-solid fa-plus"></i> Add Property</a>
+    </div>
+  </section>
+  <section class="features">
+    <div class="feature">
+      <i class="fa-solid fa-house"></i>
+      <h3>Property Listings</h3>
+      <p>View all available properties</p>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-circle-plus"></i>
+      <h3>Add &amp; Manage</h3>
+      <p>Add, update and delete properties</p>
+    </div>
+    <div class="feature">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <h3>Search Easily</h3>
+      <p>Find properties by location</p>
+    </div>
+  </section>
+</div>
+</body>
+</html>

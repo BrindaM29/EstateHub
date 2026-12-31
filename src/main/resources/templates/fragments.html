@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="'EstateHub - ' + ${title}">EstateHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav class="navbar" th:fragment="navbar">
+  <a class="brand" th:href="@{/}"><i class="fa-solid fa-house"></i> EstateHub</a>
+  <div class="nav-links">
+    <a th:href="@{/}">Home</a>
+    <a th:href="@{/properties}">Properties</a>
+    <a th:href="@{/properties/new}">Add Property</a>
+  </div>
+</nav>
+</body>
+</html>

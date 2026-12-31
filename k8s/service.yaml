@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: estatehub-service
+  namespace: estatehub
+spec:
+  type: LoadBalancer
+  selector:
+    app: estatehub
+  ports:
+    - port: 80
+      targetPort: 8080

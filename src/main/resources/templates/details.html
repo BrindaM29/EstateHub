@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Property Details')}"></head>
+<body>
+<div class="page-wrap">
+  <nav th:replace="~{fragments :: navbar}"></nav>
+  <main class="content">
+    <a class="back" th:href="@{/properties}"><i class="fa-solid fa-arrow-left"></i> Back to Properties</a>
+    <div class="details">
+      <div class="gallery">
+        <img class="main-img" th:src="@{${property.largeImage}}" th:alt="${property.name}">
+        <div class="thumbs">
+          <img th:src="@{/images/room1.jpg}" alt="Room 1">
+          <img th:src="@{/images/room2.jpg}" alt="Room 2">
+          <img th:src="@{/images/room3.jpg}" alt="Room 3">
+        </div>
+      </div>
+      <div class="info">
+        <h2><span th:text="${property.name}">Modern Villa</span>
+          <span class="badge inline" th:classappend="${property.status == 'Sold'} ? 'sold' : 'available'" th:text="${property.status}">Available</span></h2>
+        <div class="loc"><i class="fa-solid fa-location-dot"></i> <span th:text="${property.location}">Bangalore</span></div>
+        <div class="price big" th:text="${property.formattedPrice}">₹1,20,000</div>
+        <table class="spec">
+          <tr><td><i class="fa-solid fa-house"></i> Property Type:</td><td th:text="${property.type}">Villa</td></tr>
+          <tr><td><i class="fa-solid fa-bed"></i> Bedrooms:</td><td th:text="${property.bedrooms}">4</td></tr>
+          <tr><td><i class="fa-regular fa-square"></i> Area:</td><td th:text="${property.area} + ' sq ft'">3200 sq ft</td></tr>
+          <tr><td><i class="fa-regular fa-circle-check"></i> Status:</td><td th:text="${property.status}">Available</td></tr>
+        </table>
+        <h3 class="desc-title">Description</h3>
+        <p th:text="${property.description}">Description</p>
+        <div class="detail-actions">
+          <a class="btn btn-yellow btn-lg" th:href="@{/properties/{id}/edit(id=${property.id})}"><i class="fa-solid fa-pencil"></i> Edit Property</a>
+          <form th:action="@{/properties/{id}/delete(id=${property.id})}" method="post" onsubmit="return confirm('Delete this property?');">
+            <button class="btn btn-red btn-lg" type="submit"><i class="fa-solid fa-trash"></i> Delete Property</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>
